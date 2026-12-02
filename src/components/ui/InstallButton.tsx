@@ -2,6 +2,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { useState } from 'react';
 import { platform, promptInstall, useInstallState } from '../../pwa/install';
 import { Icon } from './Icon';
+import { IosHomeScreenGuide } from './IosHomeScreen';
 import { useIsMobile } from './useIsMobile';
 
 /** Кнопка «Добавить на главный экран» — только на телефоне и если игра ещё не установлена */
@@ -34,7 +35,7 @@ export function InstallButton() {
             exit={{ opacity: 0 }}
             onClick={() => setHelp(false)}
           >
-            <motion.div className="card col gap-12" style={{ padding: 22, width: 420, maxWidth: '100%' }} initial={{ scale: 0.8 }} animate={{ scale: 1 }} onClick={(e) => e.stopPropagation()}>
+            <motion.div className="card col gap-12" style={{ padding: 22, width: 460, maxWidth: '100%', maxHeight: '100%', overflowY: 'auto', userSelect: 'text' }} initial={{ scale: 0.8 }} animate={{ scale: 1 }} onClick={(e) => e.stopPropagation()}>
               <h2 className="row gap-8" style={{ fontSize: 22 }}>
                 <Icon name="install" size={28} /> Добавить игру на главный экран
               </h2>
@@ -45,11 +46,7 @@ export function InstallButton() {
                   <span className="muted">Подробно — в файле README.md, раздел «Телефон (Android)».</span>
                 </div>
               ) : os === 'ios' ? (
-                <ol className="steps">
-                  <li>Нажмите кнопку «Поделиться» <b>⬆️</b> внизу экрана Safari.</li>
-                  <li>Выберите <b>«На экран Домой»</b>.</li>
-                  <li>Нажмите <b>«Добавить»</b> — на экране появится котик 🐱.</li>
-                </ol>
+                <IosHomeScreenGuide />
               ) : (
                 <ol className="steps">
                   <li>

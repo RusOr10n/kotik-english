@@ -30,6 +30,8 @@ export function platform(): 'android' | 'ios' | 'other' {
   const ua = typeof navigator === 'undefined' ? '' : navigator.userAgent;
   if (/android/i.test(ua)) return 'android';
   if (/iphone|ipad|ipod/i.test(ua)) return 'ios';
+  // iPad в Safari представляется Mac'ом — отличаем по сенсорному экрану
+  if (/macintosh/i.test(ua) && (navigator.maxTouchPoints ?? 0) > 1) return 'ios';
   return 'other';
 }
 

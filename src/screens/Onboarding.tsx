@@ -4,6 +4,7 @@ import { speak } from '../audio/speech';
 import { sfx } from '../audio/sfx';
 import { Cat } from '../components/cat/Cat';
 import { celebrate } from '../components/ui/confetti';
+import { RestoreSaveCode } from '../components/ui/SaveCode';
 import { useIsMobile, useIsShort } from '../components/ui/useIsMobile';
 import { FURS } from '../content/shop';
 import { useGame } from '../state/store';
@@ -16,6 +17,7 @@ export function Onboarding({ nav }: { nav: Nav }) {
   const [step, setStep] = useState(0);
   const [fur, setFur] = useState('ginger');
   const [name, setName] = useState('');
+  const [restore, setRestore] = useState(false);
   const freeFurs = FURS.filter((f) => f.price === 0);
   const mobile = useIsMobile();
   const short = useIsShort();
@@ -50,6 +52,9 @@ export function Onboarding({ nav }: { nav: Nav }) {
               }}
             >
               Начать приключение! ✨
+            </button>
+            <button className="btn white small" style={{ fontSize: 15 }} onClick={() => setRestore(true)}>
+              🔑 У меня есть код
             </button>
             </div>
           </motion.div>
@@ -105,6 +110,36 @@ export function Onboarding({ nav }: { nav: Nav }) {
               <button className="btn good" disabled={!name.trim()} onClick={finish}>Готово! 🐾</button>
             </div>
             </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      <AnimatePresence>
+        {restore && (
+          <motion.div
+            className="center"
+            style={{ position: 'fixed', inset: 0, background: 'rgba(58,51,80,0.45)', zIndex: 70, padding: 16 }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setRestore(false)}
+          >
+            <motion.div
+              className="card col gap-12 modal"
+              style={{ padding: 22, width: 460, maxWidth: '100%', maxHeight: '100%', overflowY: 'auto' }}
+              initial={{ scale: 0.8 }}
+              animate={{ scale: 1 }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <h2 style={{ fontSize: 22 }}>🔑 Вернуть прогресс по коду</h2>
+              <span className="muted" style={{ fontWeight: 700 }}>
+                Код сохранения можно скопировать в игре, где остался прогресс: «Для родителей» → «Код сохранения».
+              </span>
+              <RestoreSaveCode />
+              <div>
+                <button className="btn white small" onClick={() => setRestore(false)}>Отмена</button>
+              </div>
+            </motion.div>
           </motion.div>
         )}
       </AnimatePresence>

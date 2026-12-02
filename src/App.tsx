@@ -1,6 +1,8 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { useEffect, useState } from 'react';
 import { configureSpeech } from './audio/speech';
+import { IosSafariHint } from './components/ui/IosHomeScreen';
+import { iosHintDue, snoozeIosHint } from './pwa/iosHint';
 import { setMuted } from './audio/sfx';
 import { ROOMS, type RoomId } from './content/home';
 import { WORLDS, findLesson, findWorld } from './content/worlds';
@@ -69,6 +71,8 @@ export function App() {
   const [route, setRoute] = useState<Route>(() => (hasProfile ? (routeFromHash(location.hash) ?? { name: 'map' }) : { name: 'onboarding' }));
   // счётчик, чтобы «Ещё раз» пересоздавал экран урока
   const [visit, setVisit] = useState(0);
+  // iPhone в Safari: предупреждаем, что прогресс может пропасть (не посреди урока — только на карте и первом экране)
+  const [iosHint, setIosHint] = useState(iosHintDue);
 
   useEffect(() => {
     configureSpeech({ rate: settings.rate, voiceName: settings.voiceName });
@@ -116,18 +120,32 @@ export function App() {
     }
   })();
 
+  const showIosHint = iosHint && (route.name === 'map' || route.name === 'onboarding');
+
   return (
-    <AnimatePresence mode="wait">
-      <motion.div
-        key={`${route.name}-${visit}`}
-        style={{ height: '100%' }}
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
-        transition={{ duration: 0.2 }}
-      >
-        {screen}
-      </motion.div>
-    </AnimatePresence>
+    <>
+      <AnimatePresence>
+        {showIosHint && (
+          <IosSafariHint
+            onClose={() => {
+              snoozeIosHint();
+              setIosHint(false);
+            }}
+          />
+        )}
+      </AnimatePresence>
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={`${route.name}-${visit}`}
+          style={{ height: '100%' }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.2 }}
+        >
+          {screen}
+        </motion.div>
+      </AnimatePresence>
+    </>
   );
 }

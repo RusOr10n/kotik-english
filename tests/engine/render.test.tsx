@@ -20,6 +20,7 @@ describe('smoke render', () => {
   it('renders onboarding when there is no profile', () => {
     useGame.getState().reset();
     expect(renderToString(<App />)).toContain('Котик и английский');
+    expect(renderToString(<App />)).toContain('У меня есть код');
   });
 
   it('renders every screen with a profile', () => {
@@ -32,6 +33,7 @@ describe('smoke render', () => {
     expect(renderToString(<ShopScreen nav={nav} />)).toContain('Магазин');
     expect(renderToString(<AlbumScreen nav={nav} />)).toContain('Альбом');
     expect(renderToString(<ParentScreen nav={nav} />)).toContain('Для родителей');
+    expect(renderToString(<ParentScreen nav={nav} />)).toContain('Код сохранения');
     expect(renderToString(<RewardScreen title="Ура" stars={3} coins={25} onMap={nav} />)).toMatch(/\+(<!-- -->)?25/);
   });
 

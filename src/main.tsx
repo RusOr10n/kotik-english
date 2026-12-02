@@ -1,5 +1,6 @@
 // перенос сохранения должен выполниться до загрузки хранилища
 import './transfer/boot';
+import { setupIosAudio } from './audio/iosAudio';
 import { registerServiceWorker } from './pwa/install';
 import { startUpdateChecks } from './pwa/update';
 import { StrictMode } from 'react';
@@ -11,6 +12,7 @@ if (!import.meta.env.DEV) {
   registerServiceWorker();
   startUpdateChecks();
 }
+setupIosAudio();
 
 // Высота игры = видимая часть экрана: на телефоне её уменьшают панель браузера и клавиатура,
 // иначе низ экрана (кнопка «Дальше» / «Понятно») может оказаться под ними

@@ -5,10 +5,12 @@ import { getWord, hasWord } from '../content/words';
 import { CustomThemesPanel } from './CustomThemesPanel';
 import { GrantCoins } from './GrantCoins';
 import { ImportProgress } from './ImportProgress';
+import { SaveCodePanel } from './SaveCodePanel';
 import { TransferPanel } from './TransferPanel';
 import { ALL_LESSONS, WORLDS } from '../content/worlds';
 import { learnedCount } from '../engine/srs';
 import { useGame } from '../state/store';
+import { platform } from '../pwa/install';
 import type { Nav } from '../App';
 
 export function ParentScreen({ nav }: { nav: Nav }) {
@@ -97,6 +99,11 @@ export function ParentScreen({ nav }: { nav: Nav }) {
               </button>
             </div>
             {voices.length === 0 && <span className="muted">Браузер не предоставил английских голосов. Лучше всего работает Chrome или Safari.</span>}
+            {platform() === 'ios' && (
+              <span className="muted" style={{ fontWeight: 600 }}>
+                На iPhone не слышно слов через динамик, а в наушниках слышно? Выключите беззвучный режим (переключатель сбоку или кнопка действия) и проверьте громкость.
+              </span>
+            )}
           </div>
           <div className="col gap-8">
             <b>Скорость речи: {state.settings.rate.toFixed(2)}</b>
@@ -120,6 +127,7 @@ export function ParentScreen({ nav }: { nav: Nav }) {
           </label>
         </div>
 
+        <SaveCodePanel />
         <TransferPanel />
         <ImportProgress />
 
